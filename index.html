@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff6b6b">
+    <meta name="description" content="火锅伴侣 - 帮助您掌握火锅食材烹饪时间">
+    <link rel="manifest" href="manifest.json">
+    <title>火锅伴侣</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="phone-container">
+        <header>
+            <div class="fridge-icon" id="fridgeIcon">
+                <img src="images/食材库关闭状态.png" alt="食材库" class="fridge-image" id="fridgeImage">
+                <span class="fridge-label">食材库</span>
+            </div>
+            <h1>火锅伴侣</h1>
+        </header>
+
+        <main>
+            <section class="draggable-section" id="section-ingredientGrid">
+                <div class="section-header">
+                </div>
+                <section class="ingredient-grid" id="ingredientGrid">
+                </section>
+            </section>
+
+            <section class="draggable-section" id="section-alarmSection">
+                <div class="section-header">
+                    <h2>自定义闹钟</h2>
+                </div>
+                <div class="alarm-section-content">
+                    <div class="preset-alarms" id="presetAlarms">
+                    </div>
+                    <div class="custom-alarm">
+                        <input type="number" id="customTime" placeholder="输入时间(分钟)" min="1" max="60">
+                        <button id="addCustomAlarm">添加</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="draggable-section" id="section-cookingList">
+                <div class="section-header">
+                    <h2>正在煮</h2>
+                </div>
+                <div class="cooking-items" id="cookingItems">
+                </div>
+            </section>
+
+            <section class="draggable-section" id="section-alarmList">
+                <div class="section-header">
+                    <h2>闹钟</h2>
+                </div>
+                <div class="alarm-items" id="alarmItems">
+                </div>
+            </section>
+        </main>
+
+        <aside class="ingredient-library" id="ingredientLibrary">
+            <div class="library-header">
+                <h2>食材库</h2>
+                <button class="close-library" id="closeLibrary">✕</button>
+            </div>
+            <div class="library-content">
+                <div class="ingredient-categories" id="ingredientCategories">
+                </div>
+                <div class="add-custom-ingredient">
+                    <input type="text" id="customIngredientName" placeholder="食材名称">
+                    <input type="text" id="customIngredientIcon" placeholder="图标(emoji)">
+                    <input type="number" id="customIngredientTime" placeholder="烹饪时间(秒)" min="1" max="600">
+                    <button id="addCustomIngredient">添加食材</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="settings-modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>预设闹钟设置</h3>
+                    <button class="close-modal" id="closeSettingsModal">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="preset-list" id="presetList">
+                    </div>
+                    <div class="add-preset">
+                        <input type="number" id="newPresetTime" placeholder="添加新时间(分钟)" min="1" max="60">
+                        <button id="addPresetBtn">添加</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="edit-time-modal" id="editTimeModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="editTimeModalTitle">编辑烹饪时间</h3>
+                    <button class="close-modal" id="closeEditTimeModal">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="time-adjustment">
+                        <button class="time-adjust-btn" id="decreaseTime">-</button>
+                        <input type="number" id="editTimeInput" min="1" max="600">
+                        <button class="time-adjust-btn" id="increaseTime">+</button>
+                    </div>
+                    <button class="save-time-btn" id="saveTimeBtn">保存</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay" id="overlay"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

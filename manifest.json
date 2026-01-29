@@ -1,0 +1,24 @@
+{
+    "name": "火锅伴侣",
+    "short_name": "火锅伴侣",
+    "description": "帮助您掌握火锅食材烹饪时间",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f8f9fa",
+    "theme_color": "#ff6b6b",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "images/食材库关闭状态.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "images/食材库打开状态.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
